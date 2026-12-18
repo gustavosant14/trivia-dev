@@ -1,0 +1,17 @@
+# Dependencias y generados
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# Secretos y configuración local
+.env
+.netlify/
+.claude/
+GUIA-MODERADOR.md
+# Lista con respuestas: se genera local para no hacerle spoiler a quien lea el repo
+docs/PREGUNTAS.md
+# Contenido real del equipo (nombres, apodos, preguntas internas): nunca al repo
+content/private.js
+
+.DS_Store
