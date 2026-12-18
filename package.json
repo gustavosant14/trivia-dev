@@ -1,0 +1,43 @@
+{
+  "name": "trivia-dev",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Trivia en vivo para dinámicas de equipos de desarrollo.",
+  "type": "module",
+  "imports": {
+    "#content": {
+      "private-content": "./content/private.js",
+      "default": "./content/example.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/realtime-js": "^2.120.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  },
+  "scripts": {
+    "build": "node --env-file-if-exists=.env scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs dist 4173",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "npm run build:example && playwright test --project=local",
+    "test:live": "npm run build && playwright test --project=live",
+    "check": "npm run lint && npm run format:check && npm test",
+    "docs:questions": "node scripts/questions-doc.mjs",
+    "deploy:netlify": "npm run build && npx --yes netlify-cli deploy --prod --no-build --dir dist/netlify",
+    "build:example": "node --env-file-if-exists=.env scripts/build.mjs --content=example",
+    "test:private": "NODE_OPTIONS=--conditions=private-content node --test \"tests/unit/*.test.js\""
+  }
+}

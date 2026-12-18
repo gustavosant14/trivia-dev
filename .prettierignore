@@ -1,0 +1,8 @@
+dist/
+node_modules/
+playwright-report/
+test-results/
+package-lock.json
+# Banco de preguntas: una pregunta por línea es más fácil de leer y de revisar en los diffs.
+src/data/questions.js
+content/

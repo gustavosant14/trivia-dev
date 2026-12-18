@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <meta name="theme-color" content="#0d1220" />
+    <title>Trivia Dev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    />
+    <!-- @platform -->
+    <style>
+      /* @styles */
+    </style>
+  </head>
+  <body>
+    <div class="fx-bg" aria-hidden="true"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">Trivia <span>Dev</span></div>
+        <div class="top-right">
+          <div class="conn" id="conn" role="status"><span class="dot"></span><span>Conectando…</span></div>
+          <div class="toggles">
+            <button class="toggle" id="musicToggle" aria-pressed="false">♪ Música</button>
+            <label class="vol" for="musicVol" title="Volumen de la música"
+              ><span class="sr">Volumen de la música</span
+              ><input type="range" id="musicVol" min="0" max="100" step="5" value="50"
+            /></label>
+            <button class="toggle" id="sfxToggle" aria-pressed="true">Efectos</button>
+            <button class="toggle" id="fullscreen" title="Pantalla completa (F)" aria-label="Pantalla completa" hidden>
+              ⛶
+            </button>
+          </div>
+        </div>
+      </header>
+      <section class="score" id="score" aria-label="Marcador" hidden></section>
+      <main class="stage" id="stage"></main>
+      <section class="console" id="console" aria-label="Consola del moderador" hidden></section>
+    </div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <div class="sr" id="announcer" aria-live="assertive"></div>
+    <script>
+      /* @app */
+    </script>
+  </body>
+</html>
